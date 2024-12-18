@@ -17,6 +17,6 @@ export const Link = styled(LinkComponent)`
   text-decoration: none;
   color: black;
   &:hover {
-    background-color:#f0f0f0;
+    background-color: rgba(0, 0, 0, 0.1);
   }
 `;
