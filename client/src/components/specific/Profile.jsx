@@ -27,7 +27,7 @@ const Profile = () => {
 
       <ProfileCard
         heading={"Joined"}
-        text={moment().format("MMMM Do YYYY")}
+        text={moment("2024-04-04T18:30:00.000Z").fromNow()}
         Icon={<CalendarIcon />}
       />
     </Stack>
