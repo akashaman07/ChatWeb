@@ -12,7 +12,7 @@ export const sampleChats=[
     avatar: [
         "https://www.w3schools.com/howto/img_avatar.png",
 
-        ],
+        ],  
     name:"John ",
     _id:"2",
     groupChat: true,
