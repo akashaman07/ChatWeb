@@ -1,14 +1,13 @@
-import React, { memo } from "react";
 import {
   Avatar,
+  Button,
   Dialog,
   DialogTitle,
-  List,
   ListItem,
   Stack,
-  Typography,
-  Button,
+  Typography
 } from "@mui/material";
+import React, { memo } from "react";
 import { sampleNotifications } from "../../constants/sampleData";
 
 const Notifications = () => {
