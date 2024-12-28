@@ -36,22 +36,20 @@ export const sampleUsers=[{
     
 }]
 
-export const sampleNotification=[{
-    sender:{
-        avatar: ["https://www.w3schools.com/howto/img_avatar.png"],
-    name:"John Doe",
-    },
-    _id:"1",
-   
+export const sampleNotifications = [
+    {
+      sender: {
+        avatar: "https://www.w3schools.com/howto/img_avatar.png",
+        name: "John Doe",
+      },
+      _id: "1",
     },
     {
-    sender:{
-        avatar: [
-            "https://www.w3schools.com/howto/img_avatar.png",
-    
-            ],  
-        name:"John ",
+      sender: {
+        avatar: "https://www.w3schools.com/howto/img_avatar.png",
+        name: "John",
+      },
+      _id: "2",
     },
-    _id:"2",
-    
-}]
+  ];
+  

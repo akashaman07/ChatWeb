@@ -7,8 +7,10 @@ const UserItem = ({ user, handler, handlerIsLoading }) => {
 
   return (
     <ListItem>
-      <Stack direction="row" alignItems="center" width="100%">
-        <Avatar src={avatar || "/default-avatar.png"} alt={name || "User"} />
+      <Stack direction="row" alignItems="center" width="100%" spacing={"1rem"}>
+        
+        <Avatar  />
+
         <Typography
           variant="body1"
           sx={{
@@ -18,10 +20,13 @@ const UserItem = ({ user, handler, handlerIsLoading }) => {
             WebkitBoxOrient: "vertical",
             overflow: "hidden",
             textOverflow: "ellipsis",
+            width:"100%",
           }}
         >
-          {name || "Unknown User"}
+          {name }
+
         </Typography>
+
         <IconButton
           size="small"
           sx={{
@@ -33,7 +38,7 @@ const UserItem = ({ user, handler, handlerIsLoading }) => {
           }}
           onClick={() => handler(_id)}
           disabled={handlerIsLoading}
-          aria-label="Add Friend"
+          
         >
           <AddIcon />
         </IconButton>
