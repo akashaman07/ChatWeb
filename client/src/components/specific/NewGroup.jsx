@@ -32,7 +32,7 @@ const NewGroup = () => {
 
   return (
     <Dialog open={isDialogOpen}>
-      <Stack p={{ xs: "1rem", sm: "2rem" }} maxWidth={"25rem"}>
+      <Stack p={{ xs: "1rem", sm: "2rem" }}  direction="column" width="25rem" spacing={2}>
         <DialogTitle>New Group</DialogTitle>
 
         <TextField label="Group Name" fullWidth margin="normal" />
