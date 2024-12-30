@@ -1,15 +1,14 @@
 import React, { memo } from "react";
 import { Avatar, IconButton, ListItem, Stack, Typography } from "@mui/material";
-import { Add as AddIcon } from "@mui/icons-material";
+import { Add as AddIcon, Remove as RemoveIcon } from "@mui/icons-material";
 
-const UserItem = ({ user, handler, handlerIsLoading }) => {
+const UserItem = ({ user, handler, handlerIsLoading, isAdded = false }) => {
   const { _id, avatar, name } = user;
 
   return (
     <ListItem>
       <Stack direction="row" alignItems="center" width="100%" spacing={"1rem"}>
-        
-        <Avatar  />
+        <Avatar />
 
         <Typography
           variant="body1"
@@ -20,27 +19,25 @@ const UserItem = ({ user, handler, handlerIsLoading }) => {
             WebkitBoxOrient: "vertical",
             overflow: "hidden",
             textOverflow: "ellipsis",
-            width:"100%",
+            width: "100%",
           }}
         >
-          {name }
-
+          {name}
         </Typography>
 
         <IconButton
           size="small"
           sx={{
-            bgcolor: "primary.main",
+            bgcolor: isAdded ? "error.main" : "primary.main",
             color: "white",
             "&:hover": {
-              bgcolor: "primary.dark",
+              bgcolor: isAdded ? "error.dark" : "primary.dark",
             },
           }}
           onClick={() => handler(_id)}
           disabled={handlerIsLoading}
-          
         >
-          <AddIcon />
+          {isAdded ? <RemoveIcon /> : <AddIcon />}
         </IconButton>
       </Stack>
     </ListItem>
