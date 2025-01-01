@@ -1,9 +1,20 @@
-import React from 'react'
+import { Menu } from "@mui/material";
+import React from "react";
 
-const FileMenu = () => {
+const FileMenu = ({ anchoreE1 }) => {
   return (
-    <div>FileMenu</div>
-  )
-}
+    <Menu anchorEl={anchoreE1}>
+      <div
+        style={{
+          width: "10rem",
+        }}
+      >
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ut
+        exercitationem error possimus culpa veritatis ab quod asperiores non
+        tenetur doloremque.
+      </div>
+    </Menu>
+  );
+};
 
-export default FileMenu
+export default FileMenu;
