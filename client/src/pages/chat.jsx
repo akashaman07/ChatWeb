@@ -7,6 +7,7 @@ import {
   Send as SendIcon,
 } from "@mui/icons-material";
 import { InputBox } from "../components/styles/StylesComponents";
+import FileMenu from "../components/Dialog/FileMenu";
 
 const chat = () => {
   const containerRef = useRef(null);
@@ -40,11 +41,13 @@ const chat = () => {
           alignItems={"center"}
           position={"relative"}
         >
-          <IconButton sx={{
-            position:"absolute",
-            left:"1.5rem",
-            rotate:"30deg",
-          }}>
+          <IconButton
+            sx={{
+              position: "absolute",
+              left: "1.5rem",
+              rotate: "30deg",
+            }}
+          >
             <AttachFileIcon />
           </IconButton>
 
@@ -53,7 +56,7 @@ const chat = () => {
           <IconButton
             type="submit"
             sx={{
-              rotate:"-30deg",
+              rotate: "-30deg",
               bgcolor: orange,
               color: "white",
               marginLeft: "1rem",
@@ -67,6 +70,7 @@ const chat = () => {
           </IconButton>
         </Stack>
       </form>
+      <FileMenu />
     </Fragment>
   );
 };
