@@ -85,7 +85,7 @@ export const sampleNotifications = [
       ],
 
       content:"hello",
-      _id:"sfnsdjkfsdnfkjsbnd",
+      _id:"sfnsdjkfsdnfkdddjsbnd",
       sender:{
         _id:"sdfsdfsdf",
         name:"kaman",

@@ -18,7 +18,7 @@ export const LayoutLoader = () => {
       <Grid item xs={12} sm={8} md={5} lg={6} height={"100%"}>
         <Stack spacing={"1rem"}>
         {Array.from({ length: 10 }).map((_, index) => (
-          <Skeleton variant="rounded" height={"5rem"} />
+          <Skeleton key={index} variant="rounded" height={"5rem"} />
         ))}
         </Stack>
       </Grid>

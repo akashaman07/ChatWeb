@@ -3,7 +3,7 @@ import React from "react";
 
 const FileMenu = ({ anchoreE1 }) => {
   return (
-    <Menu anchorEl={anchoreE1}>
+    <Menu anchorEl={anchoreE1} open={false}>
       <div
         style={{
           width: "10rem",
