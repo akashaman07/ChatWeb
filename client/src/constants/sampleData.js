@@ -73,4 +73,24 @@ export const sampleNotifications = [
       chat:"chatId",
       createdAt:"2024-02-12T10:41:30.630Z",
     },
+
+    {
+      attachments: [
+        {
+          public_id:"asdsad",
+          url:"https://www.w3schools.com/howto/img_avatar.png",
+
+        },
+
+      ],
+
+      content:"hello",
+      _id:"sfnsdjkfsdnfkjsbnd",
+      sender:{
+        _id:"sdfsdfsdf",
+        name:"kaman",
+      },
+      chat:"chatId",
+      createdAt:"2024-02-12T10:41:30.630Z",
+    },
   ];
