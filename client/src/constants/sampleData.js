@@ -53,3 +53,24 @@ export const sampleNotifications = [
     },
   ];
   
+  export const sampleMessage=[
+    {
+      attachments: [
+        {
+          public_id:"asdsad",
+          url:"https://www.w3schools.com/howto/img_avatar.png",
+
+        },
+
+      ],
+
+      content:"hi this side me ",
+      _id:"sfnsdjkfsdnfkjsbnd",
+      sender:{
+        _id:"user._id",
+        name:"chaman",
+      },
+      chat:"chatId",
+      createdAt:"2024-02-12T10:41:30.630Z",
+    },
+  ];
