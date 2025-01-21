@@ -55,14 +55,7 @@ export const sampleNotifications = [
   
   export const sampleMessage=[
     {
-      attachments: [
-        {
-          public_id:"asdsad",
-          url:"https://www.w3schools.com/howto/img_avatar.png",
-
-        },
-
-      ],
+      attachments: [],
 
       content:"hi this side me ",
       _id:"sfnsdjkfsdnfkjsbnd",
@@ -84,7 +77,7 @@ export const sampleNotifications = [
 
       ],
 
-      content:"hello",
+      content:"",
       _id:"sfnsdjkfsdnfkdddjsbnd",
       sender:{
         _id:"sdfsdfsdf",
