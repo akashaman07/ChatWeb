@@ -8,6 +8,13 @@ import {
 } from "@mui/icons-material";
 import { InputBox } from "../components/styles/StylesComponents";
 import FileMenu from "../components/Dialog/FileMenu";
+import { sampleMessage } from "../constants/sampleData";
+import MessageComponent from "../components/shared/MessageComponent";
+
+const user = {
+  _id: "sdfsdfsdf",
+  name: "Akash",
+};
 
 const chat = () => {
   const containerRef = useRef(null);
@@ -27,6 +34,10 @@ const chat = () => {
         }}
       >
         {/* Messages Render */}
+
+        {sampleMessage.map((i) => (
+          <MessageComponent message={i} user={user} />
+        ))}
       </Stack>
 
       <form
