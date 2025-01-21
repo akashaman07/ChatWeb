@@ -71,7 +71,7 @@ export const sampleNotifications = [
         name:"chaman",
       },
       chat:"chatId",
-      createdAt:"2024-02-12T10:41:30.630Z",
+      createdAt:"2025-01-21T10:08:35.948Z",
     },
 
     {
@@ -91,6 +91,6 @@ export const sampleNotifications = [
         name:"kaman",
       },
       chat:"chatId",
-      createdAt:"2024-02-12T10:41:30.630Z",
+      createdAt:"2025-01-21T10:08:35.948Z",
     },
   ];
