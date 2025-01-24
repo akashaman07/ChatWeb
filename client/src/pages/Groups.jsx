@@ -1,13 +1,26 @@
-import React, { useState } from "react";
-import { Box, Drawer, Grid, IconButton, Tooltip } from "@mui/material";
+import React, { memo, useState } from "react";
+import {
+  Box,
+  Drawer,
+  Grid,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import {
   KeyboardBackspace as KeyboardBackspaceIcon,
   Menu as MenuIcon,
 } from "@mui/icons-material";
 import { matBlack } from "../constants/color";
 import { useNavigate } from "react-router-dom";
+import { Link } from "../components/styles/StylesComponents";
+import  AvatarCard  from "../components/shared/AvatarCard";
+import { sampleChats } from "../constants/sampleData";
 
 const Group = () => {
+
+  const chatId="asdsd";
   const navigate = useNavigate();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -73,7 +86,7 @@ const Group = () => {
         sm={4}
         bgcolor={"bisque"}
       >
-        Group List
+        <GroupList myGroups={sampleChats} chatId={chatId} />
       </Grid>
 
       <Grid
@@ -101,10 +114,36 @@ const Group = () => {
         open={isMobileMenuOpen}
         onClose={handleMobileClose}
       >
-        Lorem ipsum
+        <GroupList w={"50vw"} />
       </Drawer>
     </Grid>
   );
 };
+
+const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
+  <Stack>
+    {myGroups.length > 0 ? (
+      myGroups.map((group) => (
+        <GroupListItem group={group} chatId={chatId} key={group._id} />
+      ))
+    ) : (
+      <Typography textAlign={"center"} padding={"1rem"}>
+        No group
+      </Typography>
+    )}
+  </Stack>
+);
+
+const GroupListItem = memo(({ group, chatId }) => {
+  const { name, avatar, _id } = group;
+  return (
+    <Link to={`?group=${_id}`}>
+      <Stack>
+        <AvatarCard avatar={avatar} />
+        <Typography>{name}</Typography>
+      </Stack>
+    </Link>
+  );
+});
 
 export default Group;
