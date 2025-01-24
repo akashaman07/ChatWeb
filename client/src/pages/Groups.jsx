@@ -15,12 +15,11 @@ import {
 import { matBlack } from "../constants/color";
 import { useNavigate } from "react-router-dom";
 import { Link } from "../components/styles/StylesComponents";
-import  AvatarCard  from "../components/shared/AvatarCard";
+import AvatarCard from "../components/shared/AvatarCard";
 import { sampleChats } from "../constants/sampleData";
 
 const Group = () => {
-
-  const chatId="asdsd";
+  const chatId = "asdsd";
   const navigate = useNavigate();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -40,13 +39,10 @@ const Group = () => {
     <>
       <Box
         sx={{
-          display: {
-            sx: "block",
-            sm: "none",
-            position: "fixed",
-            right: "1rem",
-            top: "1rem",
-          },
+          display: { xs: "block", sm: "none" },
+          position: "fixed",
+          right: "1rem",
+          top: "1rem",
         }}
       >
         <IconButton onClick={handleMobile}>
@@ -54,35 +50,31 @@ const Group = () => {
         </IconButton>
       </Box>
 
-      <Tooltip title="back"></Tooltip>
-
-      <IconButton
-        sx={{
-          position: "absolute",
-          top: "2rem",
-          left: "2rem",
-          bgcolor: matBlack,
-          color: "white",
-          ":hover": {
-            bgcolor: "rgba(0,0,0,0.7)",
-          },
-        }}
-        onClick={navigateBack}
-      >
-        <KeyboardBackspaceIcon />
-      </IconButton>
+      <Tooltip title="Back">
+        <IconButton
+          sx={{
+            position: "absolute",
+            top: "2rem",
+            left: "2rem",
+            bgcolor: matBlack,
+            color: "white",
+            ":hover": {
+              bgcolor: "rgba(0,0,0,0.7)",
+            },
+          }}
+          onClick={navigateBack}
+        >
+          <KeyboardBackspaceIcon />
+        </IconButton>
+      </Tooltip>
     </>
   );
+
   return (
     <Grid container height={"100vh"}>
       <Grid
         item
-        sx={{
-          display: {
-            xs: "none",
-            sm: "block",
-          },
-        }}
+        sx={{ display: { xs: "none", sm: "block" } }}
         sm={4}
         bgcolor={"bisque"}
       >
@@ -105,16 +97,11 @@ const Group = () => {
       </Grid>
 
       <Drawer
-        sx={{
-          display: {
-            xs: "Block",
-            sm: "none",
-          },
-        }}
+        sx={{ display: { xs: "block", sm: "none" } }}
         open={isMobileMenuOpen}
         onClose={handleMobileClose}
       >
-        <GroupList w={"50vw"} />
+        <GroupList w={"50vw"} myGroups={sampleChats} chatId={chatId} />
       </Drawer>
     </Grid>
   );
@@ -138,7 +125,7 @@ const GroupListItem = memo(({ group, chatId }) => {
   const { name, avatar, _id } = group;
   return (
     <Link to={`?group=${_id}`}>
-      <Stack>
+      <Stack direction="row" spacing={2} alignItems="center">
         <AvatarCard avatar={avatar} />
         <Typography>{name}</Typography>
       </Stack>
