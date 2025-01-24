@@ -123,6 +123,8 @@ const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
   </Stack>
 );
 
+
+
 const GroupListItem = memo(({ group, chatId }) => {
   const { name, avatar, _id } = group;
   return (
@@ -131,13 +133,15 @@ const GroupListItem = memo(({ group, chatId }) => {
       onClick={(e) => {
         if (chatId === _id) e.preventDefault();
       }}
+      style={{ textDecoration: "none", color: "inherit" }}
     >
-      <Stack direction="row" spacing={"1rem"} alignItems="center">
+      <Stack direction="row" spacing={"1rem"} alignItems="center" mb={2}>
         <AvatarCard avatar={avatar} />
         <Typography>{name}</Typography>
       </Stack>
     </Link>
   );
 });
+
 
 export default Group;
