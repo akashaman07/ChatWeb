@@ -21,6 +21,8 @@ import { sampleChats } from "../constants/sampleData";
 const Group = () => {
   const chatId = "asdsd";
   const navigate = useNavigate();
+  console.log(chatId);
+  
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -108,7 +110,7 @@ const Group = () => {
 };
 
 const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
-  <Stack>
+  <Stack width={w}>
     {myGroups.length > 0 ? (
       myGroups.map((group) => (
         <GroupListItem group={group} chatId={chatId} key={group._id} />
@@ -124,8 +126,13 @@ const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
 const GroupListItem = memo(({ group, chatId }) => {
   const { name, avatar, _id } = group;
   return (
-    <Link to={`?group=${_id}`}>
-      <Stack direction="row" spacing={2} alignItems="center">
+    <Link
+      to={`?group=${_id}`}
+      onClick={(e) => {
+        if (chatId === _id) e.preventDefault();
+      }}
+    >
+      <Stack direction="row" spacing={"1rem"} alignItems="center">
         <AvatarCard avatar={avatar} />
         <Typography>{name}</Typography>
       </Stack>
