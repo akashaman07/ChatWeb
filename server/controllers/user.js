@@ -43,7 +43,7 @@ const login = TryCatch(async (req, res, next) => {
     sendToken(res, user, 200, `welcome back ${user.name} `)
 })
 
-const getMyProfile = TryCatch(async (req, res) => {
+const  getMyProfile = TryCatch(async (req, res) => {
 
     const user = await User.findById(req.user);
 
@@ -66,7 +66,7 @@ const logout = TryCatch(async (req, res) => {
 const searchUser = TryCatch(async (req, res) => {
 
     const {name} = req.query;
-
+    
 
     return res
     .status(200).json({
