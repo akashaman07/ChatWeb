@@ -15,7 +15,8 @@ const allMembers = [...members, req.user];
 await Chat.create({
     name,
     groupChat: true,
-    creator: allMembers,
+    creator: req.user,
+    members: allMembers
 });
 
 emitEvent(req, ALERT, allMembers, `Welcome to ${name} group`);
