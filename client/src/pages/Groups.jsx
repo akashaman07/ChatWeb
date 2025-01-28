@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useState } from "react";
 import {
   Box,
+  Button,
   Drawer,
   Grid,
   Icon,
@@ -11,6 +12,8 @@ import {
   Typography,
 } from "@mui/material";
 import {
+  Add as AddIcon,
+  Delete as DeleteIcon,
   Done as DoneIcon,
   Edit as EditIcon,
   KeyboardBackspace as KeyboardBackspaceIcon,
@@ -124,6 +127,25 @@ const Group = () => {
     </Stack>
   );
 
+  const ButtonGroup = (
+    <Stack
+      direction={{
+        sm: "row",
+        xs: "column-reverse",
+      }}
+      spacing={"1rem"}
+      p={{ xs: "0", sm: "1rem", md: "1rem 4rem" }}
+      S
+    >
+      <Button size="large" color="error" startIcon={<DeleteIcon />} >
+        Delete Group
+      </Button>
+      <Button size="large" variant="contained" startIcon={<AddIcon />}>
+        Add Member
+      </Button>
+    </Stack>
+  );
+
   return (
     <Grid container height={"100vh"}>
       <Grid
@@ -149,7 +171,38 @@ const Group = () => {
       >
         {IconBtns}
 
-        {groupName && GroupName}
+        {groupName && (
+          <>
+            {GroupName}
+
+            <Typography
+              margin={"2rem"}
+              alignSelf={"flex-start"}
+              variant="body1"
+            >
+              Members
+            </Typography>
+
+            <Stack
+              maxWidth={"45rem"}
+              width={"100%"}
+              boxSizing={"border-box"}
+              padding={{
+                sm: "1rem",
+                xs: "0",
+                md: "1rem 4rem",
+              }}
+              spacing={"2rem"}
+              bgcolor={"bisque"}
+              height={"50vh"}
+              overflow={"auto"}
+            >
+              {/* Members */}
+            </Stack>
+
+            {ButtonGroup}
+          </>
+        )}
       </Grid>
 
       <Drawer
