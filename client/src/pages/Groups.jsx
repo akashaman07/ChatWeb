@@ -32,6 +32,7 @@ const Group = () => {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
+  const [confirmDeleteDialog, setConfirmDeleteDialog] = useState(false);
 
   const [groupName, setGroupName] = useState("");
   const [groupNameUpdatedValue, setGroupNameUpdatedValue] = useState("");
@@ -49,6 +50,19 @@ const Group = () => {
   const updateGroupName = () => {
     setIsEdit(false);
     console.log(groupNameUpdatedValue);
+  };
+
+  const openConfirmDeleteHandler = () => {
+    setConfirmDeleteDialog(true);
+    console.log("Delete Group");
+  };
+
+  const closeConfirmDeleteHandler = () => {
+    setConfirmDeleteDialog(false);
+  };
+
+  const openAddMemberHandler = () => {
+    console.log("Add Member");
   };
 
   useEffect(() => {
@@ -137,10 +151,20 @@ const Group = () => {
       p={{ xs: "0", sm: "1rem", md: "1rem 4rem" }}
       S
     >
-      <Button size="large" color="error" startIcon={<DeleteIcon />} >
+      <Button
+        size="large"
+        color="error"
+        startIcon={<DeleteIcon />}
+        onClick={openConfirmDeleteHandler}
+      >
         Delete Group
       </Button>
-      <Button size="large" variant="contained" startIcon={<AddIcon />}>
+      <Button
+        size="large"
+        variant="contained"
+        startIcon={<AddIcon />}
+        onClick={openAddMemberHandler}
+      >
         Add Member
       </Button>
     </Stack>
@@ -204,6 +228,10 @@ const Group = () => {
           </>
         )}
       </Grid>
+      
+      {
+        confirmDeleteDialog && <>df</>
+      }
 
       <Drawer
         sx={{ display: { xs: "block", sm: "none" } }}
