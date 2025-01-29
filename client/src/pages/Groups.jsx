@@ -1,5 +1,6 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { lazy, memo, Suspense, useEffect, useState } from "react";
 import {
+  Backdrop,
   Box,
   Button,
   Drawer,
@@ -24,6 +25,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Link } from "../components/styles/StylesComponents";
 import AvatarCard from "../components/shared/AvatarCard";
 import { sampleChats } from "../constants/sampleData";
+
+const ConfirmDeleteDialog = lazy(() =>
+  import("../components/Dialog/ConfirmDeleteDialog")
+);
 
 const Group = () => {
   const chatId = useSearchParams()[0].get("group");
@@ -228,10 +233,15 @@ const Group = () => {
           </>
         )}
       </Grid>
-      
-      {
-        confirmDeleteDialog && <>df</>
-      }
+
+      {confirmDeleteDialog && (
+        <Suspense fallback={<Backdrop open />}>
+          <ConfirmDeleteDialog 
+          open={confirmDeleteDialog}
+          handleClose={closeConfirmDeleteHandler}
+          />
+        </Suspense>
+      )}
 
       <Drawer
         sx={{ display: { xs: "block", sm: "none" } }}

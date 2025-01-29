@@ -1,5 +1,5 @@
 import React from "react";
-import { Dialog, DialogTitle, DialogContentText } from "@material-ui/core";
+import { Dialog, DialogTitle, DialogContent, DialogContentText } from "@mui/material";
 
 const ConfirmDeleteDialog = ({ open, handleClose, deleteHandler }) => {
   return (
