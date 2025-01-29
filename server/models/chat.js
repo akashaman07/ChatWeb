@@ -20,7 +20,7 @@ const schema = new Schema({
     }]
 }, 
 {
-    timeseries: true,
+    timestamps: true,
 });
 
 export const Chat = mongoose.models.Chat || model("Chat", schema);

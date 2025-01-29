@@ -36,4 +36,8 @@ const emitEvent = (req, event, users, data) => {
     
 };
 
-export {connectDB,sendToken, cookieOption, emitEvent};
+const deleteFilesFromCloudinary = async(public_ids) => {
+    //delete files from cloudinary
+}
+
+export {connectDB,sendToken, cookieOption, emitEvent, deleteFilesFromCloudinary};

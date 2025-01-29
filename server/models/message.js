@@ -27,7 +27,7 @@ const schema = new Schema(
         require: true,
     },
 }, {
-    timeseries: true,
+    timestamps: true,
 });
 
 export const Message = mongoose.models.Message || model("Message", schema);
