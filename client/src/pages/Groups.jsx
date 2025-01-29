@@ -26,9 +26,13 @@ import { Link } from "../components/styles/StylesComponents";
 import AvatarCard from "../components/shared/AvatarCard";
 import { sampleChats } from "../constants/sampleData";
 
+
+const AddMemberDialog = lazy(() =>import("../components/Dialog/AddMemberDialog"));
 const ConfirmDeleteDialog = lazy(() =>
   import("../components/Dialog/ConfirmDeleteDialog")
 );
+
+const isAddMember = true;
 
 const Group = () => {
   const chatId = useSearchParams()[0].get("group");
@@ -68,6 +72,11 @@ const Group = () => {
 
   const openAddMemberHandler = () => {
     console.log("Add Member");
+  };
+
+  const deleteHandler = () => {
+    console.log("Delete Handler");
+    closeConfirmDeleteHandler();
   };
 
   useEffect(() => {
@@ -154,7 +163,7 @@ const Group = () => {
       }}
       spacing={"1rem"}
       p={{ xs: "0", sm: "1rem", md: "1rem 4rem" }}
-      S
+      
     >
       <Button
         size="large"
@@ -234,11 +243,19 @@ const Group = () => {
         )}
       </Grid>
 
+{/** Add Member Dialog */}
+      {isAddMember && (
+        <Suspense fallback={<Backdrop open />}>
+          <AddMemberDialog />
+        </Suspense>
+      )}
+{/** Confirm Delete Dialog */}
       {confirmDeleteDialog && (
         <Suspense fallback={<Backdrop open />}>
           <ConfirmDeleteDialog 
           open={confirmDeleteDialog}
           handleClose={closeConfirmDeleteHandler}
+          deleteHandler={deleteHandler}
           />
         </Suspense>
       )}
