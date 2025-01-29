@@ -1,0 +1,17 @@
+import React from "react";
+import { Dialog, DialogTitle, DialogContentText } from "@material-ui/core";
+
+const ConfirmDeleteDialog = ({ open, handleClose, deleteHandler }) => {
+  return (
+    <Dialog open={open} onClose={handleClose}>
+      <DialogTitle>Confirm Delete</DialogTitle>
+      <DialogContent>
+        <DialogContentText>
+          Are you sure you want to delete this group?
+        </DialogContentText>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ConfirmDeleteDialog;
