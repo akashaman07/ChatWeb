@@ -20,14 +20,16 @@ import {
   KeyboardBackspace as KeyboardBackspaceIcon,
   Menu as MenuIcon,
 } from "@mui/icons-material";
-import { matBlack } from "../constants/color";
+import { bgGradiant, matBlack } from "../constants/color";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Link } from "../components/styles/StylesComponents";
 import AvatarCard from "../components/shared/AvatarCard";
-import { sampleChats } from "../constants/sampleData";
+import { sampleChats, sampleUsers } from "../constants/sampleData";
+import UserItem from "../components/shared/UserItem";
 
-
-const AddMemberDialog = lazy(() =>import("../components/Dialog/AddMemberDialog"));
+const AddMemberDialog = lazy(() =>
+  import("../components/Dialog/AddMemberDialog")
+);
 const ConfirmDeleteDialog = lazy(() =>
   import("../components/Dialog/ConfirmDeleteDialog")
 );
@@ -37,7 +39,6 @@ const isAddMember = false;
 const Group = () => {
   const chatId = useSearchParams()[0].get("group");
   const navigate = useNavigate();
-  console.log(chatId);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
@@ -79,9 +80,15 @@ const Group = () => {
     closeConfirmDeleteHandler();
   };
 
+  const removeMemberHandler = (id) => {
+    console.log("Remove Member", id);
+  };
+
   useEffect(() => {
-    setGroupName(`Group Name ${chatId}`);
-    setGroupNameUpdatedValue(`Group Name ${chatId}`);
+    if (chatId) {
+      setGroupName(`Group Name ${chatId}`);
+      setGroupNameUpdatedValue(`Group Name ${chatId}`);
+    }
 
     return () => {
       setGroupName("");
@@ -163,7 +170,6 @@ const Group = () => {
       }}
       spacing={"1rem"}
       p={{ xs: "0", sm: "1rem", md: "1rem 4rem" }}
-      
     >
       <Button
         size="large"
@@ -188,9 +194,13 @@ const Group = () => {
     <Grid container height={"100vh"}>
       <Grid
         item
-        sx={{ display: { xs: "none", sm: "block" } }}
+        sx={{
+          display: { xs: "none", sm: "block" },
+          backgroundImage: bgGradiant,
+         
+        }}
+        
         sm={4}
-        bgcolor={"bisque"}
       >
         <GroupList myGroups={sampleChats} chatId={chatId} />
       </Grid>
@@ -231,11 +241,23 @@ const Group = () => {
                 md: "1rem 4rem",
               }}
               spacing={"2rem"}
-              bgcolor={"bisque"}
               height={"50vh"}
               overflow={"auto"}
             >
               {/* Members */}
+              {sampleUsers.map((i) => (
+                <UserItem
+                  key={i._id}
+                  user={i}
+                  isAdded
+                  styling={{
+                    boxShadow: "0 0 0.5rem 0.1rem rgba(0,0,0,0.2)",
+                    padding: "1rem 2rem",
+                    borderRadius: "1rem",
+                  }}
+                  handler={removeMemberHandler}
+                />
+              ))}
             </Stack>
 
             {ButtonGroup}
@@ -243,19 +265,19 @@ const Group = () => {
         )}
       </Grid>
 
-{/** Add Member Dialog */}
+      {/** Add Member Dialog */}
       {isAddMember && (
         <Suspense fallback={<Backdrop open />}>
           <AddMemberDialog />
         </Suspense>
       )}
-{/** Confirm Delete Dialog */}
+      {/** Confirm Delete Dialog */}
       {confirmDeleteDialog && (
         <Suspense fallback={<Backdrop open />}>
-          <ConfirmDeleteDialog 
-          open={confirmDeleteDialog}
-          handleClose={closeConfirmDeleteHandler}
-          deleteHandler={deleteHandler}
+          <ConfirmDeleteDialog
+            open={confirmDeleteDialog}
+            handleClose={closeConfirmDeleteHandler}
+            deleteHandler={deleteHandler}
           />
         </Suspense>
       )}

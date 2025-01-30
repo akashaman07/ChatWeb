@@ -2,12 +2,24 @@ import React, { memo } from "react";
 import { Avatar, IconButton, ListItem, Stack, Typography } from "@mui/material";
 import { Add as AddIcon, Remove as RemoveIcon } from "@mui/icons-material";
 
-const UserItem = ({ user, handler, handlerIsLoading, isAdded = false }) => {
+const UserItem = ({
+  user,
+  handler,
+  handlerIsLoading,
+  isAdded = false,
+  styling,
+}) => {
   const { _id, avatar, name } = user;
 
   return (
     <ListItem>
-      <Stack direction="row" alignItems="center" width="100%" spacing={"1rem"}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        width="100%"
+        spacing={"1rem"}
+        {...styling}
+      >
         <Avatar />
 
         <Typography
