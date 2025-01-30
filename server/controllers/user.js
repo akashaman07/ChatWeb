@@ -127,7 +127,6 @@ const acceptFriendRequest = TryCatch(async (req, res, next) => {
     const request = await Request.findById(requestId)
     .populate("sender", "name")
     .populate("receiver", "name");
-    console.log(request);
     
 
     if(!request) return next (new ErrorHandler("Request not found",404));
