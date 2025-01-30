@@ -4,7 +4,7 @@ const schema = new Schema(
     {
         status: {
             type: String,
-            default: "Pending",
+            default: "pending",
             enum: ["pending", "accepted", "rejected"],
         },
         sender: {
@@ -19,7 +19,7 @@ const schema = new Schema(
         }
     }, 
     {
-    timeseries: true,
+    timestamps: true,
 });
 
 export const Request = mongoose.models.Request || model("Request", schema);
