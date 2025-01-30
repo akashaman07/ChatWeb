@@ -196,10 +196,7 @@ const Group = () => {
         item
         sx={{
           display: { xs: "none", sm: "block" },
-          backgroundImage: bgGradiant,
-         
         }}
-        
         sm={4}
       >
         <GroupList myGroups={sampleChats} chatId={chatId} />
@@ -294,7 +291,16 @@ const Group = () => {
 };
 
 const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
-  <Stack width={w}>
+  <Stack
+    width={w}
+    sx={{
+      background: bgGradiant,
+      color: "black",
+      padding: "1rem",
+      height: "100vh",
+      overflow: "auto",
+    }}
+  >
     {myGroups.length > 0 ? (
       myGroups.map((group) => (
         <GroupListItem group={group} chatId={chatId} key={group._id} />

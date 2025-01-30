@@ -1,6 +1,7 @@
 import { Stack } from "@mui/material";
 import React from "react";
 import ChatItem from "../shared/ChatItem";
+import { bgGradiant } from "../../constants/color";
 
 const Chatlist = ({
   w = "100%",
@@ -16,7 +17,7 @@ const Chatlist = ({
   handleDeleteChat,
 }) => {
   return (
-    <Stack width={w} direction={"column"}>
+    <Stack width={w} direction={"column"} overflow={"auto"} height={"100%"}>
       {chats?.map((data, index) => {
         const { avatar, _id, name, groupChat, members } = data;
 
@@ -24,7 +25,9 @@ const Chatlist = ({
           ({ chatId }) => chatId === _id
         );
 
-        const isOnline = members?.some((member) => onlineUsers.includes(member));
+        const isOnline = members?.some((member) =>
+          onlineUsers.includes(member)
+        );
 
         return (
           <ChatItem
