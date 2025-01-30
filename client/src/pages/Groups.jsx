@@ -32,7 +32,7 @@ const ConfirmDeleteDialog = lazy(() =>
   import("../components/Dialog/ConfirmDeleteDialog")
 );
 
-const isAddMember = true;
+const isAddMember = false;
 
 const Group = () => {
   const chatId = useSearchParams()[0].get("group");
