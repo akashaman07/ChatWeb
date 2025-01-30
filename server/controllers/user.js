@@ -6,6 +6,7 @@ import { Request } from "../models/request.js";
 import { User } from "../models/user.js";
 import { cookieOption, emitEvent, sendToken } from "../utils/features.js";
 import { ErrorHandler } from "../utils/utilities.js";
+import { getOtherMember } from "../lib/HELPER.js";
 
 //create a new user and save it to database and save in token cookie
 const newUser = async (req, res, next) => {
@@ -179,6 +180,43 @@ const getMyNotifications = TryCatch(async(req, res) => {
     });
 });
 
+const getMyFriends = TryCatch(async(req, res) => {
+
+    const chatId = req.query.chatId;
+
+    const chats = await Chat.find({
+        members: req.user, 
+        groupChat: false
+    }).populate("members", "name avatar");
+
+    const friends = chats.map(({members}) => {
+        const otherUser = getOtherMember(members, req.user)
+
+        return{
+            _id: otherUser._id,
+            name: otherUser.name,
+            avatar: otherUser.avatar.url,
+        };
+    });
+    if(chatId){
+
+        const chat = await Chat.findById(chatId);
+
+        const availabeFriends = friends.filter(
+            (friend) => !chat.members.includes(friend._id)
+        );
+        return res.status(200).json({
+            success: true,
+            friends: availabeFriends,
+        });
+    }else{
+        return res.status(200).json({
+            success: true,
+            friends,
+        })
+    }
+});
+
 export {
     acceptFriendRequest, 
     getMyProfile, 
@@ -187,7 +225,8 @@ export {
     newUser, 
     searchUser,
     sendFriendRequest,
-    getMyNotifications
+    getMyNotifications,
+    getMyFriends
 };
 
 

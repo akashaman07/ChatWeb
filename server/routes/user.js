@@ -1,5 +1,5 @@
 import express from "express";
-import { acceptFriendRequest, getMyNotifications, getMyProfile, login, logout, newUser, searchUser, sendFriendRequest } from "../controllers/user.js";
+import { acceptFriendRequest, getMyFriends, getMyNotifications, getMyProfile, login, logout, newUser, searchUser, sendFriendRequest } from "../controllers/user.js";
 import { friendRequestValidator, loginValidator, registerValidator, validateHandler,acceptRequestValidator } from "../lib/validators.js";
 import { isAuthenticated } from "../middlewares/auth.js";
 import { singleAvatar } from "../middlewares/multer.js";
@@ -35,9 +35,8 @@ app.put(
     acceptFriendRequest
 );
 
-app.get(
-    "/notifications",
-    getMyNotifications
-);
+app.get("/notifications",getMyNotifications);
+
+app.get("/friends", getMyFriends);
 
 export default app;
