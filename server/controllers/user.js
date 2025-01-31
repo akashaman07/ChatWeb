@@ -9,9 +9,13 @@ import { ErrorHandler } from "../utils/utilities.js";
 import { getOtherMember } from "../lib/HELPER.js";
 
 //create a new user and save it to database and save in token cookie
-const newUser = async (req, res, next) => {
+const newUser = TryCatch(async (req, res, next) => {
 
     const { name, username, password, bio } = req.body;
+
+
+    const file = req.file
+    if (!file) return next(new ErrorHandler("Please upload avatar"));
 
 
     // console.log(req.body);
@@ -30,7 +34,7 @@ const newUser = async (req, res, next) => {
     });
     // res.status(201).json({message: "User created successfully"});
     sendToken(res, user, 201, "user created")
-};
+})
 // Login user and save token in cookies
 const login = TryCatch(async (req, res, next) => {
     const { username, password } = req.body;
@@ -123,20 +127,20 @@ const sendFriendRequest = TryCatch(async (req, res, next) => {
 
 const acceptFriendRequest = TryCatch(async (req, res, next) => {
 
-    const {requestId, accept} = req.body;
+    const { requestId, accept } = req.body;
 
     const request = await Request.findById(requestId)
-    .populate("sender", "name")
-    .populate("receiver", "name");
-    
+        .populate("sender", "name")
+        .populate("receiver", "name");
 
-    if(!request) return next (new ErrorHandler("Request not found",404));
 
-    if(request.receiver._id.toString() !== req.user.toString())
+    if (!request) return next(new ErrorHandler("Request not found", 404));
+
+    if (request.receiver._id.toString() !== req.user.toString())
         return next(new ErrorHandler("You are not authorized to this request", 401));
 
 
-    if(!accept){
+    if (!accept) {
         await request.deleteOne();
         return res.status(200).json({
             success: true,
@@ -144,7 +148,7 @@ const acceptFriendRequest = TryCatch(async (req, res, next) => {
         })
     }
 
-    const members= [request.sender._id, request.receiver._id];
+    const members = [request.sender._id, request.receiver._id];
 
     await Promise.all([
         Chat.create({
@@ -161,13 +165,13 @@ const acceptFriendRequest = TryCatch(async (req, res, next) => {
     })
 });
 
-const getMyNotifications = TryCatch(async(req, res) => {
-    const requests = await Request.find({receiver: req.user}).populate(
+const getMyNotifications = TryCatch(async (req, res) => {
+    const requests = await Request.find({ receiver: req.user }).populate(
         "sender",
         "name avatar"
     );
-    const allRequests = requests.map(({_id, sender}) => ({
-        _id,sender:{
+    const allRequests = requests.map(({ _id, sender }) => ({
+        _id, sender: {
             _id: sender._id,
             name: sender.name,
             avatar: sender.avatar.url,
@@ -180,25 +184,25 @@ const getMyNotifications = TryCatch(async(req, res) => {
     });
 });
 
-const getMyFriends = TryCatch(async(req, res) => {
+const getMyFriends = TryCatch(async (req, res) => {
 
     const chatId = req.query.chatId;
 
     const chats = await Chat.find({
-        members: req.user, 
+        members: req.user,
         groupChat: false
     }).populate("members", "name avatar");
 
-    const friends = chats.map(({members}) => {
+    const friends = chats.map(({ members }) => {
         const otherUser = getOtherMember(members, req.user)
 
-        return{
+        return {
             _id: otherUser._id,
             name: otherUser.name,
             avatar: otherUser.avatar.url,
         };
     });
-    if(chatId){
+    if (chatId) {
 
         const chat = await Chat.findById(chatId);
 
@@ -209,7 +213,7 @@ const getMyFriends = TryCatch(async(req, res) => {
             success: true,
             friends: availabeFriends,
         });
-    }else{
+    } else {
         return res.status(200).json({
             success: true,
             friends,
@@ -218,11 +222,11 @@ const getMyFriends = TryCatch(async(req, res) => {
 });
 
 export {
-    acceptFriendRequest, 
-    getMyProfile, 
-    login, 
-    logout, 
-    newUser, 
+    acceptFriendRequest,
+    getMyProfile,
+    login,
+    logout,
+    newUser,
     searchUser,
     sendFriendRequest,
     getMyNotifications,

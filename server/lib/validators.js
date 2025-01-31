@@ -1,4 +1,4 @@
-import { body, check, param, validationResult } from "express-validator";
+import { body, param, validationResult } from "express-validator";
 import { ErrorHandler } from "../utils/utilities.js";
 
 
@@ -21,7 +21,6 @@ const registerValidator = () => [
     body("username","Please enter username").notEmpty(),
     body("password","Please enter password").notEmpty(),
     body("bio","Please enter bio").notEmpty(),
-    check("avatar", "Please Upload Avatar").notEmpty(),
 ];
 
 const loginValidator = () => [
@@ -54,11 +53,6 @@ const removeMemberValidator = () => [
 
 const sendAttachmentsValidator = () => [
     body("chatId","Please enter Chat ID").notEmpty(),
-    check("files")
-    .notEmpty()
-    .withMessage("Please upload attachment")
-    .isArray({min:1, max:5})
-    .withMessage("Attachments must be between 1-5"),
 ];
 
 const chatIdValidator = () => [
@@ -87,8 +81,7 @@ const adminLoginValidator = () => [
     body("secretKey","Please enter Secret Key").notEmpty(),
 ];
 export {
-    addMemberValidator, chatIdValidator, loginValidator,
-    newGroupValidator, registerValidator, removeMemberValidator,
-    sendAttachmentsValidator, validateHandler,renameValidator,friendRequestValidator,
-    acceptRequestValidator, adminLoginValidator
+    acceptRequestValidator, addMemberValidator, adminLoginValidator, chatIdValidator, friendRequestValidator, loginValidator,
+    newGroupValidator, registerValidator, removeMemberValidator, renameValidator, sendAttachmentsValidator, validateHandler
 };
+
