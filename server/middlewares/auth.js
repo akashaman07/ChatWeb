@@ -1,6 +1,7 @@
 import { ErrorHandler } from "../utils/utilities.js";
 // import { TryCatch } from "./error.js";
 import jwt from "jsonwebtoken";
+import {adminSecretKey  } from "../app.js";
 
 
 
@@ -16,4 +17,20 @@ const isAuthenticated = (req, res, next) => {
     
 };
 
-export {isAuthenticated}
+const adminOnly = (req, res, next) => {
+    const token = req.cookies["chattu-admin-token"];
+    if(!token)return next (new ErrorHandler("Only admin can access this route", 401));
+
+    const secretKey = jwt.verify(token, process.env.JWT_SECRET);
+
+    const isMatched = secretKey === adminSecretKey;
+
+    if(!isMatched) 
+        return next(new ErrorHandler("Only admin can access this route",
+         401));
+
+    next();
+    
+};
+
+export {isAuthenticated, adminOnly}

@@ -82,9 +82,13 @@ const acceptRequestValidator = () => [
     .isBoolean()
     .withMessage("Accept must be a boolean")
 ];
+
+const adminLoginValidator = () => [
+    body("secretKey","Please enter Secret Key").notEmpty(),
+];
 export {
     addMemberValidator, chatIdValidator, loginValidator,
     newGroupValidator, registerValidator, removeMemberValidator,
     sendAttachmentsValidator, validateHandler,renameValidator,friendRequestValidator,
-    acceptRequestValidator
+    acceptRequestValidator, adminLoginValidator
 };
