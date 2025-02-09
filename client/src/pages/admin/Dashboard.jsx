@@ -14,6 +14,7 @@ import {
   SearchField,
 } from "../../components/styles/StylesComponents";
 import { matBlack } from "../../constants/color";
+import { DoughnutChart, LineChart } from "../../components/specific/Charts";
 
 const Dashboard = () => {
   const Appbar = (
@@ -69,22 +70,36 @@ const Dashboard = () => {
       <Container component={"main"}>
         {Appbar}
 
-        <Stack direction={"row"} spacing={"2rem"} flexWrap={"wrap"}>
+        <Stack
+          direction={{
+            xs: "column",
+            lg: "row",
+          }}
+          flexWrap={"wrap"}
+          justifyContent={"center"}
+          alignItems={{
+            xs: "center",
+            lg: "stretch",
+          }}
+          sx={{
+            gap: "2rem",
+          }}
+        >
           <Paper
             elevation={3}
             sx={{
               padding: "2rem 3.5rem",
               borderRadius: "1rem",
+              // flex:1,
               width: "100%",
               maxWidth: "45rem",
-              height: "25rem",
             }}
           >
             <Typography margin={"2rem 0"} variant="h4">
               Last Messages{" "}
             </Typography>
 
-            {"Chat"}
+            <LineChart value={[23, 56, 33, 67, 33]} />
           </Paper>
 
           <Paper
@@ -97,12 +112,14 @@ const Dashboard = () => {
               alignItems: "center",
               width: { xs: "100%", sm: "50%" },
               position: "relative",
-              // width: "100%",
-              maxwidth: "25rem",
-              height: "25rem",
+
+              maxWidth: "25rem",
             }}
           >
-            {"Dougnut Chart"}
+            <DoughnutChart
+              labels={["Single Chats", "Group Chats"]}
+              value={[23, 66]}
+            />
 
             <Stack
               position={"absolute"}
@@ -128,7 +145,7 @@ const Dashboard = () => {
 
 const Widget = ({ title, value, Icon }) => (
   <Paper
-  elevation={3}
+    elevation={3}
     sx={{
       padding: "2rem",
       margin: "2rem 0",
