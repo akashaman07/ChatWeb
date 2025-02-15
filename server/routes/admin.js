@@ -11,7 +11,7 @@ app.get("/logout", adminLogout);
 
 //only admin can access these routes
 
-app.use(adminOnly);
+app.use(adminOnly); 
 
 app.get("/", getAdminData);
 

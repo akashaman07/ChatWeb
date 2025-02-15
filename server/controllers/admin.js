@@ -7,20 +7,21 @@ import jwt from "jsonwebtoken";
 import { cookieOption } from "../utils/features.js";
 import { adminSecretKey } from "../app.js";
 
-const adminLogin = TryCatch(async(req, res, next) => {
+const adminLogin = TryCatch(async (req, res, next) => {
 
 
     console.log("adfac");
-    
-    const {secretKey} = req.body;
+
+    const { secretKey } = req.body;
     const isMatched = secretKey === adminSecretKey;
 
-    if(!isMatched) return next(new ErrorHandler("Invalid Admin key", 401));
+    if (!isMatched) return next(new ErrorHandler("Invalid Admin key", 401));
 
     const token = jwt.sign(secretKey, process.env.JWT_SECRET);
 
     return res.status(200).cookie("chattu-admin-token", token, {
-        ...cookieOption, maxAge: 1000*60*15,
+        ...cookieOption,
+        maxAge: 1000 * 60 * 15,
 
     }).json({
         success: true,
@@ -28,18 +29,18 @@ const adminLogin = TryCatch(async(req, res, next) => {
     })
 });
 
-const adminLogout = TryCatch(async(req, res, next) => {
+const adminLogout = TryCatch(async (req, res, next) => {
 
     return res
-    .status(200)
-    .cookie("chattu-admin-token", "", {
-        ...cookieOption,
-         maxAge: 0,
+        .status(200)
+        .cookie("chattu-admin-token", "", {
+            ...cookieOption,
+            maxAge: 0,
 
-    }).json({
-        success: true,
-        message: "Logged out successfully",
-    })
+        }).json({
+            success: true,
+            message: "Logged out successfully",
+        })
 });
 
 
@@ -48,21 +49,21 @@ const allUsers = TryCatch(async (req, res) => {
     const users = await User.find({})
 
     const transfromedUsers = await Promise.all(
-        users.map( 
-            async({name, username, avatar, _id}) => {
-            const[groups, friends] = await Promise.all([
-                Chat.countDocuments({groupChat: true, members: _id}),
-                Chat.countDocuments({groupChat: false, members: _id})
-            ]);
-            return {
-                name,
-                username,
-                avatar: avatar.url,
-                _id,
-                groups,
-                friends
-            };
-        })
+        users.map(
+            async ({ name, username, avatar, _id }) => {
+                const [groups, friends] = await Promise.all([
+                    Chat.countDocuments({ groupChat: true, members: _id }),
+                    Chat.countDocuments({ groupChat: false, members: _id })
+                ]);
+                return {
+                    name,
+                    username,
+                    avatar: avatar.url,
+                    _id,
+                    groups,
+                    friends
+                };
+            })
     )
 
     return res.status(200).json({
@@ -71,29 +72,29 @@ const allUsers = TryCatch(async (req, res) => {
     })
 });
 
-const allChats = TryCatch(async(req, res) => {
+const allChats = TryCatch(async (req, res) => {
     const chats = await Chat.find({})
-    .populate("members", "name avatar")
-    .populate("creator", "name avatar");
+        .populate("members", "name avatar")
+        .populate("creator", "name avatar");
 
     const transformedChat = await Promise.all(
-        chats.map(async ({members, _id, groupChat, name, creator}) => {
-            const totalMessages = await Message.countDocuments({chat: _id});
+        chats.map(async ({ members, _id, groupChat, name, creator }) => {
+            const totalMessages = await Message.countDocuments({ chat: _id });
             return {
-                _id, 
+                _id,
                 groupChat,
                 name,
-                avatar: members.slice(0,3).map((member) => member.avatar.url),
-                members: members.map(({_id, name, avatar}) =>({
+                avatar: members.slice(0, 3).map((member) => member.avatar.url),
+                members: members.map(({ _id, name, avatar }) => ({
                     _id,
                     name,
                     avatar: avatar.url,
                 })),
-                creator:{
+                creator: {
                     name: creator?.name || "None",
-                    avatar: creator?.avatar.url ||" ",
+                    avatar: creator?.avatar.url || " ",
                 },
-                totalMembers : members.length,
+                totalMembers: members.length,
                 totalMessages
             }
         }))
@@ -104,13 +105,13 @@ const allChats = TryCatch(async(req, res) => {
     });
 });
 
-const allMessages = TryCatch(async(req, res) => {
+const allMessages = TryCatch(async (req, res) => {
     const messages = await Message.find({})
-    .populate("sender", "name avatar")
-    .populate("chat", "groupChat");
+        .populate("sender", "name avatar")
+        .populate("chat", "groupChat");
 
     const transformedMessages = messages.map(
-        ({content, attachments, _id, sender, createdAt, chat}) => ({
+        ({ content, attachments, _id, sender, createdAt, chat }) => ({
             _id,
             attachments,
             content,
@@ -131,14 +132,14 @@ const allMessages = TryCatch(async(req, res) => {
     })
 });
 
-const getDashboardStats = TryCatch(async(req, res) => {
-    const [groupsCount, usersCount, messagesCount,totalChatsCount] = 
-    await Promise.all([
-        Chat.countDocuments({groupChat: true}),
-        User.countDocuments(),
-        Message.countDocuments(),
-        Chat.countDocuments(),
-    ]);
+const getDashboardStats = TryCatch(async (req, res) => {
+    const [groupsCount, usersCount, messagesCount, totalChatsCount] =
+        await Promise.all([
+            Chat.countDocuments({ groupChat: true }),
+            User.countDocuments(),
+            Message.countDocuments(),
+            Chat.countDocuments(),
+        ]);
 
     const today = new Date();
 
@@ -154,15 +155,15 @@ const getDashboardStats = TryCatch(async(req, res) => {
     }).select("createdAt")
 
     const messages = new Array(7).fill(0);
-    const dayInMilliseconds = 1000*60*60*24;
+    const dayInMilliseconds = 1000 * 60 * 60 * 24;
 
 
     last7DaysMessages.forEach((message) => {
-        const indexApprox = (today.getTime() - message.createdAt.getTime())/
-        dayInMilliseconds;
+        const indexApprox = (today.getTime() - message.createdAt.getTime()) /
+            dayInMilliseconds;
         const index = Math.floor(indexApprox);
 
-        messages[6-index]++;
+        messages[6 - index]++;
     });
 
     const stats = {
@@ -178,11 +179,11 @@ const getDashboardStats = TryCatch(async(req, res) => {
     })
 });
 
-const getAdminData = TryCatch(async(req, res, next) => {
+const getAdminData = TryCatch(async (req, res, next) => {
     return res.status(200).json({
         admin: true,
     })
 })
 
 
-export {allUsers, allChats, allMessages, getDashboardStats, adminLogin, adminLogout, getAdminData}
+export { allUsers, allChats, allMessages, getDashboardStats, adminLogin, adminLogout, getAdminData }
