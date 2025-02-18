@@ -1,3 +1,5 @@
+import { envMode } from "../app.js";
+
 const errorMiddleware = (err, req, res, next) => {
     err.message || "Internal Server Error";
     err.statusCode ||= 500;
@@ -16,7 +18,7 @@ const errorMiddleware = (err, req, res, next) => {
     
     return res.status(err.statusCode).json({
         success: false,
-        message: process.env.NODE_ENV==="DEVELOPMENT"?err: err.message,
+        message: envMode ==="DEVELOPMENT" ?err: err.message,
     });
 };
 

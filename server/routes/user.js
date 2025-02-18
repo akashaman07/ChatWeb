@@ -1,6 +1,6 @@
 import express from "express";
 import { acceptFriendRequest, getMyFriends, getMyNotifications, getMyProfile, login, logout, newUser, searchUser, sendFriendRequest } from "../controllers/user.js";
-import { friendRequestValidator, loginValidator, registerValidator, validateHandler,acceptRequestValidator } from "../lib/validators.js";
+import { acceptRequestValidator, friendRequestValidator, loginValidator, registerValidator, validateHandler } from "../lib/validators.js";
 import { isAuthenticated } from "../middlewares/auth.js";
 import { singleAvatar } from "../middlewares/multer.js";
 const app = express.Router(); //Router ke help se hum mini app bana sakte h
