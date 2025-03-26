@@ -10,15 +10,15 @@ const errorMiddleware = (err, req, res, next) => {
         err.statusCode = 400;
     }
 
-    if(err.name === "CastError"){
+    if (err.name === "CastError") {
         const errorPath = err.path;
-        err.message=`Invalid format of ${errorPath}`;
+        err.message = `Invalid format of ${errorPath}`;
         err.statusCode = 400;
     }
-    
+
     return res.status(err.statusCode).json({
         success: false,
-        message: envMode ==="DEVELOPMENT" ?err: err.message,
+        message: envMode === "DEVELOPMENT" ? err : err.message,
     });
 };
 

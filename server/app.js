@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { Server } from "socket.io";
 import { createServer } from "http";
 import { v4 as uuid } from "uuid";
+import cors from "cors";
 
 import userRoute from './routes/user.js'
 import chatRoute from "./routes/chat.js";
@@ -18,7 +19,7 @@ dotenv.config({
     path: "./.env",
 });
 const mongoURI = process.env.MONGO_URI;
-const port = process.env.PORT || 3200;
+const port = process.env.PORT || 3000;
 const envMode = process.env.NODE_ENV.trim() || "PRODUCTION";
 const adminSecretKey = process.env.ADMIN_SECRET_KEY || "afasdcafavaf";
 const userSocketIDs = new Map();
@@ -35,10 +36,18 @@ const io = new Server(server, {});
 //using middleware
 app.use(express.json());
 app.use(cookieParser());
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "http://localhost:4173", 
+        process.env.CLIENT_URL
+    ],
+    credentials: true,
+}));
 
-app.use('/user', userRoute);
-app.use('/chat', chatRoute);
-app.use('/admin', adminRoute);
+app.use('/api/v1/user', userRoute);
+app.use('/api/v1/chat', chatRoute);
+app.use('/api/v1/admin', adminRoute);
 
 
 app.get('/', (req, res) => {

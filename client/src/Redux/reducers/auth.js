@@ -2,11 +2,13 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
     user: null,
-    isAdmin: false
-}
+    isAdmin: false,
+    loader: true,
+};
 
 const authSlice = createSlice({
     name: "auth",
+    initialState,
     reducers:{
         userExists: (state, action) => {
             state.user = action.payload;
