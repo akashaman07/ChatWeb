@@ -13,11 +13,15 @@ import { CameraAlt as CameraAltIcon } from "@mui/icons-material";
 import { VisuallyHiddenInput } from "../components/styles/StylesComponents";
 import { useFileHandler, useInputValidation, useStrongPassword } from "6pp";
 import { usernameValidator } from "../utils/validators";
+<<<<<<< HEAD
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { userExists } from "../Redux/reducers/auth";
 import toast from "react-hot-toast";
 import { server } from "../constants/config";
+=======
+import { bgGradiant } from "../constants/color";
+>>>>>>> dc33192e109539dcc3b328b5770b3d5171a25b46
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -64,8 +68,7 @@ const Login = () => {
   return (
     <div
       style={{
-        backgroundImage:
-          "linear-gradient(rgb(255 255 209),rgb(249 159 159))",
+        backgroundImage:bgGradiant,
       }}
     >
       <Container

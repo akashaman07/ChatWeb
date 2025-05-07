@@ -14,7 +14,17 @@ const Chat = lazy(() => import("./pages/Chat"));
 const Groups = lazy(() => import("./pages/groups"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+<<<<<<< HEAD
 
+=======
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const UserManagement = lazy(() => import("./pages/admin/UserManagement"));
+const ChatManagement = lazy(() => import("./pages/admin/ChatManagement"));
+const MessageManagement = lazy(() => import("./pages/admin/MessageManagement"));
+
+let user = true;
+>>>>>>> dc33192e109539dcc3b328b5770b3d5171a25b46
 const App = () => {
 
   const {user, loader} = useSelector(state =>state.auth)
@@ -48,6 +58,12 @@ const App = () => {
               </ProtectRoute>
             }
           />
+
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<Dashboard />} />
+          <Route path="/admin/user" element={<UserManagement />} />
+          <Route path="/admin/Chats" element={<ChatManagement />} />
+          <Route path="/admin/messages" element={<MessageManagement />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
