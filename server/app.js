@@ -54,10 +54,7 @@ app.get('/', (req, res) => {
     res.send('Hello World')
 });
 
-io.use((socket,next) => {
-    
-})
-
+io.use((socket,next) => {});
 
 io.on("connection", (socket) => {
     const user = {

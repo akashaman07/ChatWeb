@@ -18,9 +18,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const App = () => {
 
   const {user, loader} = useSelector(state =>state.auth)
-
   const dispatch = useDispatch();
-
   useEffect(() => {
     axios
     .get(`${server}/api/v1/user/me`)

@@ -279,9 +279,7 @@ const getChatDetails = TryCatch(async (req, res, next) => {
     if (req.query.populate === "true") {
 
         const chat = await Chat.findById(req.params.id).populate
-            ("members",
-                "name avatar"
-            ).lean();
+            ("members","name avatar").lean();
         if (!chat) return next(new ErrorHandler("Chat not found",
             404));
 
@@ -296,13 +294,10 @@ const getChatDetails = TryCatch(async (req, res, next) => {
             chat,
         });
 
-
     } else {
         console.log("Not populate");
-
         const chat = await Chat.findById(req.params.id);
         if (!chat) return next(new ErrorHandler("Chat not found", 404));
-
 
         return res.status(200).json({
             success: true,
@@ -322,13 +317,12 @@ const renameGroup = TryCatch(async (req, res, next) => {
 
 
     if (!chat.groupChat) return next(new ErrorHandler("This is not a group chat",
-        400
-    ));
+        400));
     if (chat.creator.toString() !== req.user.toString())
         return next(
-            new ErrorHandler("You are not allowed to rename the group", 403));
-
-    chat.name = name
+            new ErrorHandler("You are not allowed to rename the group", 403)
+        );
+    chat.name = name;
     await chat.save();
 
     emitEvent(req, REFETCH_CHATS, chat.members);
@@ -362,8 +356,7 @@ const deleteChat = TryCatch(async (req, res, next) => {
     const public_ids = [];
 
     messagesWithAttachments.forEach(({ attachments }) =>
-        attachments.forRach(({ public_id }) => public_ids.push(public_id)
-        )
+        attachments.forRach(({ public_id }) => public_ids.push(public_id))
     );
     await Promise.all([
         //delete files from cloudinary
